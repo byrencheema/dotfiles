@@ -1,8 +1,12 @@
+<div align="center">
+
 <img src="assets/icon.svg" alt="" width="72">
 
 # dotfiles
 
-A coding setup built for agentic workflows.
+A fast, lightweight setup for agentic coding.
+
+</div>
 
 <img src="assets/demo.gif" alt="Running three coding agents in one terminal" width="100%">
 
