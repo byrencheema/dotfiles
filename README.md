@@ -1,25 +1,37 @@
-<div align="center">
-
-<img src="assets/icon.svg" alt="" width="88">
+<img src="assets/icon.svg" alt="" width="72">
 
 # dotfiles
 
-Coding is starting to feel less like typing and more like keeping an eye on a few agents.<br>
-The funny part is that the bottleneck becomes noticing which one is stuck.<br>
-This setup shows which one, and gets you there in one key.
+A coding setup built for agentic workflows.
 
 <img src="assets/demo.gif" alt="Running three coding agents in one terminal" width="100%">
 
-<br><br>
+## Keys
 
 | Key | Does |
 |:---|:---|
+| `h` | open Herdr |
 | `cmd-p` | open a project with Claude running |
 | `cmd-i` | send a saved prompt |
-| `cmd-u` | jump to whichever agent is stuck |
-| `ctrl-a` `d` | see what changed |
+| `cmd-u` | next agent, blocked first |
+| `ctrl-a` `d` | uncommitted changes |
+| `ctrl-a` `u` | Claude usage, last 7 days |
+| `ctrl-a` `t` | scratch terminal |
+| `c` / `ccc` / `cx` | Claude / continue last session / Codex |
 
-</div>
+## What's inside
+
+| Tool | Setup |
+|:---|:---|
+| [Herdr](config/herdr) | agent workspaces, project picker, [saved prompts](config/herdr/prompts.tsv) |
+| [Claude Code and Codex](config/claude) | shared rules, settings, status line |
+| [Ghostty](config/ghostty/config) | terminal, `cmd` shortcuts for Herdr |
+| [zsh](zshrc) | Powerlevel10k, fzf-tab, zoxide, eza |
+| [Neovim](config/nvim) | LazyVim |
+| [tmux](tmux.conf) | same `ctrl-a` prefix |
+| [Karabiner](config/karabiner) | keyboard remaps |
+
+Theme: Monokai Pro Spectrum.
 
 ## Install
 
@@ -28,7 +40,10 @@ git clone https://github.com/byrencheema/dotfiles.git ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
-macOS only. Put your own name in `gitconfig` first. Note that agents skip permission prompts here, which is fast but a bit yolo. To turn prompts back on, edit [`aliases`](aliases) and [`projects`](config/herdr/bin/projects).
+- macOS only
+- Set your name and email in [`gitconfig`](gitconfig)
+- API keys go in `~/.zshrc.local`
+- Agents skip permission prompts. Change this in [`aliases`](aliases) and [`projects`](config/herdr/bin/projects)
 
 <details>
 <summary><b>Corne v4 keymap</b></summary>
