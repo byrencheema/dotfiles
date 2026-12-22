@@ -1,8 +1,5 @@
 # Ghostty Terminal Configuration
 
-# Theme
-theme = tokyonight
-
 # Font - google sans code has no glyph icons, so fall back to a nerd font for them
 font-family = "Google Sans Code"
 font-family = "JetBrainsMono Nerd Font Mono"
