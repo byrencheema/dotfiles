@@ -72,6 +72,7 @@ alias gca='git commit --verbose --all'
 alias gcam='git commit --all --message'
 
 # Git checkout / branch
+alias gswm='git switch main'
 alias gco='git checkout'
 alias gcb='git checkout -b'
 alias gcm='git checkout $(git_main_branch)'

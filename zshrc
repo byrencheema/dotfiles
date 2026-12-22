@@ -33,3 +33,5 @@ source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 # Secrets and machine-local overrides - never committed
 [[ ! -f ~/.zshrc.local ]] || source ~/.zshrc.local
 
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
