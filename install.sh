@@ -6,7 +6,22 @@ echo "======================================"
 echo "    Setting Up Fresh Dev Environment  "
 echo "======================================"
 
-DOTFILES_DIR="$HOME/dotfiles"
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+link_directory() {
+    local source="$1"
+    local target="$2"
+
+    if [ -L "$target" ]; then
+        rm "$target"
+    elif [ -e "$target" ]; then
+        local backup="${target}.backup.$(date +%Y%m%d-%H%M%S)"
+        echo "Backing up $target to $backup"
+        mv "$target" "$backup"
+    fi
+
+    ln -s "$source" "$target"
+}
 
 if [[ "$OSTYPE" != "darwin"* ]]; then
     echo "Error: This script is designed for macOS only."
@@ -36,14 +51,15 @@ fi
 
 # create directories
 echo "Creating config directories..."
+mkdir -p ~/.config
 mkdir -p ~/.config/ghostty
-mkdir -p ~/.config/nvim
 
 # symlink configs
 echo "Creating symlinks..."
 
 ln -sf "$DOTFILES_DIR/zshrc" ~/.zshrc
 ln -sf "$DOTFILES_DIR/aliases" ~/.aliases
+ln -sf "$DOTFILES_DIR/p10k.zsh" ~/.p10k.zsh
 
 if [ -f "$DOTFILES_DIR/gitconfig" ]; then
     ln -sf "$DOTFILES_DIR/gitconfig" ~/.gitconfig
@@ -60,13 +76,11 @@ if [ ! -d ~/powerlevel10k ]; then
 fi
 
 # karabiner replaces a symlinked karabiner.json with a plain file, so link the whole directory
-rm -rf ~/.config/karabiner
-ln -sf "$DOTFILES_DIR/config/karabiner" ~/.config/karabiner
+link_directory "$DOTFILES_DIR/config/karabiner" ~/.config/karabiner
 ln -sf "$DOTFILES_DIR/config/ghostty/config" ~/.config/ghostty/config
 
 # nvim/lazyvim - symlink entire directory
-rm -rf ~/.config/nvim
-ln -sf "$DOTFILES_DIR/config/nvim" ~/.config/nvim
+link_directory "$DOTFILES_DIR/config/nvim" ~/.config/nvim
 
 echo ""
 echo "======================================"
