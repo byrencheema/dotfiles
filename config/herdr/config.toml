@@ -5,8 +5,8 @@ name = "vesper"
 
 [theme.custom]
 accent = "#fce566"
-panel_bg = "#191919"
-sidebar_bg = "#191919"
+panel_bg = "#222222"
+sidebar_bg = "#222222"
 active_row_bg = "#363537"
 selection_bg = "#525053"
 surface_dim = "#191919"

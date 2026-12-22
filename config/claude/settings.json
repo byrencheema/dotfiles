@@ -34,7 +34,7 @@
       "effortLevel": "medium"
     }
   },
-  "theme": "dark-ansi",
+  "theme": "dark",
   "tui": "fullscreen",
   "voice": {
     "enabled": true,
