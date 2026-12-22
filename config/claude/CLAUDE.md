@@ -1,0 +1,7 @@
+- All git commits should be: ONELINE, NEVER MENTION CLAUDE, CONVENTIONAL
+- use uv for python, bun for node
+- Comments should never be used to section off code 
+- Shell is zsh: quote globs, never name a variable `path`, and don't store a command with args in a string (`$B open` fails); use a function
+- Write short and plain. No em dashes, jargon or marketing tone
+- Do only what I asked. No extra docs, reports or tests unless I ask
+- For UI changes, show me a screenshot before pushing

@@ -5,6 +5,11 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+# History and globbing (no_nomatch lets unmatched globs like --include=*.ts through)
+HISTSIZE=100000
+SAVEHIST=100000
+setopt share_history hist_ignore_all_dups no_nomatch
+
 # Aliases and shell functions
 [[ ! -f ~/.aliases ]] || source ~/.aliases
 

@@ -3,3 +3,7 @@
 	email = cheemabyren@gmail.com
 [init]
 	defaultBranch = main
+[core]
+	excludesfile = ~/.gitignore_global
+[push]
+	autoSetupRemote = true

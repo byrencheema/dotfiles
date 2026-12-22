@@ -14,8 +14,8 @@ alias la='ls -lAh'
 alias vim='nvim'
 
 # AI agents
-alias c='claude --dangerously-skip-permissions'
-alias cc='claude --dangerously-skip-permissions --continue'
+alias c='claude'
+alias ccc='claude --continue'
 alias cx='codex --yolo'
 
 # Git helpers (branch resolution, ported from oh-my-zsh)

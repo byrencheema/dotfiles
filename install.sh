@@ -8,7 +8,7 @@ echo "======================================"
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-link_directory() {
+link_path() {
     local source="$1"
     local target="$2"
 
@@ -49,6 +49,12 @@ else
     echo "Warning: Brewfile not found. Skipping package installation."
 fi
 
+# install claude code
+if ! command -v claude &> /dev/null; then
+    echo "Installing Claude Code..."
+    curl -fsSL https://claude.ai/install.sh | bash
+fi
+
 # create directories
 echo "Creating config directories..."
 mkdir -p ~/.config
@@ -69,6 +75,16 @@ if [ -f "$DOTFILES_DIR/tmux.conf" ]; then
     ln -sf "$DOTFILES_DIR/tmux.conf" ~/.tmux.conf
 fi
 
+link_path "$DOTFILES_DIR/gitignore_global" ~/.gitignore_global
+
+# claude code, with codex sharing the same instructions
+mkdir -p ~/.claude/skills ~/.codex
+link_path "$DOTFILES_DIR/config/claude/CLAUDE.md" ~/.claude/CLAUDE.md
+link_path "$DOTFILES_DIR/config/claude/settings.json" ~/.claude/settings.json
+link_path "$DOTFILES_DIR/config/claude/statusline-command.sh" ~/.claude/statusline-command.sh
+link_path "$DOTFILES_DIR/config/claude/skills/unslop" ~/.claude/skills/unslop
+link_path "$DOTFILES_DIR/config/claude/CLAUDE.md" ~/.codex/AGENTS.md
+
 # install powerlevel10k
 if [ ! -d ~/powerlevel10k ]; then
     echo "Installing Powerlevel10k..."
@@ -76,11 +92,11 @@ if [ ! -d ~/powerlevel10k ]; then
 fi
 
 # karabiner replaces a symlinked karabiner.json with a plain file, so link the whole directory
-link_directory "$DOTFILES_DIR/config/karabiner" ~/.config/karabiner
+link_path "$DOTFILES_DIR/config/karabiner" ~/.config/karabiner
 ln -sf "$DOTFILES_DIR/config/ghostty/config" ~/.config/ghostty/config
 
 # nvim/lazyvim - symlink entire directory
-link_directory "$DOTFILES_DIR/config/nvim" ~/.config/nvim
+link_path "$DOTFILES_DIR/config/nvim" ~/.config/nvim
 
 echo ""
 echo "======================================"

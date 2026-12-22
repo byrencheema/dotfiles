@@ -73,7 +73,10 @@ the brewfile installs:
 - neovim, tmux, gh, htop
 - fzf, tree
 - uv (python package manager)
-- node, yarn
+- node, yarn, pnpm, bun
+- ffmpeg, postgresql 18
+- supabase, wrangler, stripe clis
+- codex (claude code is installed by install.sh)
 - session-manager-plugin
 - ghostty, rectangle
 - docker-desktop
@@ -90,8 +93,10 @@ dotfiles/
 ├── zshrc
 ├── aliases
 ├── gitconfig
+├── gitignore_global
 ├── tmux.conf
 └── config/
+    ├── claude/ (instructions, settings, statusline, unslop skill)
     ├── ghostty/config
     ├── karabiner/karabiner.json
     ├── corne/
@@ -145,7 +150,7 @@ editor:
 
 ai agents:
 - c (claude --dangerously-skip-permissions)
-- cc (claude --dangerously-skip-permissions --continue)
+- ccc (claude --dangerously-skip-permissions --continue)
 - cx (codex --yolo)
 
 git:
