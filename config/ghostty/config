@@ -1,9 +1,14 @@
 # Ghostty Terminal Configuration
 
+# Theme - matches nvim and herdr
+theme = Monokai Pro Spectrum
+palette = 8=#8b888f
+
 # Font - google sans code has no glyph icons, so fall back to a nerd font for them
 font-family = "Google Sans Code"
 font-family = "JetBrainsMono Nerd Font Mono"
 font-size = 13
+adjust-cell-height = 10%
 
 # Window
 window-padding-x = 10
@@ -15,3 +20,8 @@ cursor-style = block
 # Shell integration
 shell-integration = detect
 shell-integration-features = cursor,sudo,title
+
+# Herdr shortcuts - each one sends the herdr prefix (ctrl+a) and a key
+keybind = cmd+p=text:\x01f
+keybind = cmd+i=text:\x01i
+keybind = cmd+u=text:\x01a

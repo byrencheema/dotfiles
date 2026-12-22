@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Everything uncommitted in this repo, new files included.
+set -euo pipefail
+cd "${HERDR_ACTIVE_PANE_CWD:-$PWD}"
+top=$(git rev-parse --show-toplevel 2>/dev/null) || { printf '\n   not a git repo'; read -rsn1; exit; }
+cd "$top"
+{
+  git -c color.status=always status -sb
+  echo
+  git diff --color=always --stat --patch HEAD 2>/dev/null || git diff --color=always --cached
+  git ls-files --others --exclude-standard -z | while IFS= read -r -d '' file; do
+    git diff --color=always --no-index -- /dev/null "$file" || true
+  done
+} | delta --paging=never | less -R --mouse -c -~

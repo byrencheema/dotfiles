@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Pick a project, most recently used with Claude first. Opens it with an agent running, or jumps to it if open.
+set -euo pipefail
+herdr="${HERDR_BIN_PATH:-herdr}"
+root="${PROJECTS_ROOT:-$HOME/coding}"
+
+last_used() {
+  local log="$HOME/.claude/projects/${1//[^a-zA-Z0-9]/-}"
+  stat -f %m "$log" 2>/dev/null || echo 0
+}
+
+list() {
+  local open dir name mark
+  open=$("$herdr" workspace list | jq -r '.result.workspaces[].label')
+  for dir in "$root"/{projects,work,personalprojects}/*/ "$root/" "$HOME/dotfiles/"; do
+    dir="${dir%/}"
+    [[ -d "$dir" && ! -L "$dir" ]] || continue
+    name=$(basename "$dir")
+    mark=" "
+    grep -qxF -- "$name" <<<"$open" && mark=$'\e[32m●\e[0m'
+    printf '%s\t%s\t%s %s\n' "$(last_used "$dir")" "$dir" "$mark" "$name"
+  done | sort -rn | cut -f2-
+}
+
+if [[ "${1:-}" == --list ]]; then list; exit; fi
+
+preview='cd {1} && printf "\033[33m%s\033[0m\n\n" "$(basename {1})"
+git -c color.ui=always status -sb 2>/dev/null | head -12
+echo
+git log --color=always --format="%C(magenta)%ar%C(reset)  %s" -12 2>/dev/null || ls'
+
+choice=$(list | fzf --ansi --delimiter='\t' --with-nth=2 --layout=reverse --border=none \
+  --prompt='  ' --pointer='▌' --info=hidden --expect=ctrl-x,ctrl-r \
+  --header='↵ claude   ^r resume   ^x codex' --header-first --no-separator --gutter=' ' \
+  --preview="$preview" --preview-window='right,58%,border-left' \
+  --color='bg:-1,bg+:#363537,fg:#bab6c0,fg+:#f7f1ff,hl:#5ad4e6,hl+:#5ad4e6,prompt:#fce566,pointer:#fce566,header:#8b888f,border:#363537') || exit 0
+
+key=$(sed -n 1p <<<"$choice")
+dir=$(sed -n 2p <<<"$choice" | cut -f1)
+name=$(basename "$dir")
+
+existing=$("$herdr" workspace list | jq -r --arg n "$name" 'first(.result.workspaces[] | select(.label == $n) | .workspace_id) // empty')
+if [[ -n "$existing" ]]; then
+  "$herdr" workspace focus "$existing" >/dev/null
+  exit
+fi
+
+case "$key" in
+  ctrl-x) agent=codex; run='codex --yolo' ;;
+  ctrl-r) agent=claude; run='claude --dangerously-skip-permissions --continue' ;;
+  *) agent=claude; run='claude --dangerously-skip-permissions' ;;
+esac
+
+made=$("$herdr" workspace create --cwd "$dir" --label "$name" --focus)
+workspace=$(jq -r .result.workspace.workspace_id <<<"$made")
+"$herdr" tab rename "$(jq -r .result.tab.tab_id <<<"$made")" "$agent" >/dev/null
+"$herdr" tab create --workspace "$workspace" --cwd "$dir" --label shell --no-focus >/dev/null
+"$herdr" pane run "$(jq -r .result.root_pane.pane_id <<<"$made")" "$run" >/dev/null

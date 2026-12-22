@@ -34,6 +34,7 @@
       "effortLevel": "medium"
     }
   },
+  "theme": "dark-ansi",
   "tui": "fullscreen",
   "voice": {
     "enabled": true,
@@ -49,5 +50,6 @@
     "sandbox-migrate-to-next": "off",
     "cloudflare-one": "off",
     "cloudflare-one-migrations": "off"
-  }
+  },
+  "hooks": {"SessionStart":[{"matcher":"^(startup|resume|clear|compact|fork)$","hooks":[{"type":"command","command":"bash '/Users/byrencheema/.claude/hooks/herdr-agent-state.sh' session","timeout":10}]}]}
 }

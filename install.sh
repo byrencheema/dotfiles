@@ -85,6 +85,16 @@ link_path "$DOTFILES_DIR/config/claude/statusline-command.sh" ~/.claude/statusli
 link_path "$DOTFILES_DIR/config/claude/skills/unslop" ~/.claude/skills/unslop
 link_path "$DOTFILES_DIR/config/claude/CLAUDE.md" ~/.codex/AGENTS.md
 
+# herdr keeps logs and sockets in this folder, so link the files and not the folder
+mkdir -p ~/.config/herdr
+link_path "$DOTFILES_DIR/config/herdr/config.toml" ~/.config/herdr/config.toml
+link_path "$DOTFILES_DIR/config/herdr/prompts.tsv" ~/.config/herdr/prompts.tsv
+link_path "$DOTFILES_DIR/config/herdr/bin" ~/.config/herdr/bin
+herdr integration install claude
+herdr integration install codex
+mkdir -p ~/.claude/skills/herdr
+herdr --skill > ~/.claude/skills/herdr/SKILL.md
+
 # install powerlevel10k
 if [ ! -d ~/powerlevel10k ]; then
     echo "Installing Powerlevel10k..."

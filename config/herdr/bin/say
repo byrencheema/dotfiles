@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# One key sends a saved prompt to the focused agent. Edit prompts.tsv to change them.
+set -euo pipefail
+herdr="${HERDR_BIN_PATH:-herdr}"
+prompts="$(dirname "$0")/../prompts.tsv"
+
+printf '\n'
+while IFS=$'\t' read -r key label _; do
+  printf '   \e[33;1m%s\e[0m   %s\n' "$key" "$label"
+done <"$prompts"
+printf '\n   \e[2many other key cancels\e[0m'
+
+IFS= read -rsn1 pressed || exit 0
+text=$(awk -F'\t' -v k="$pressed" '$1 == k { print $3; exit }' "$prompts")
+[[ -n "$text" ]] || exit 0
+
+if ! error=$("$herdr" agent prompt "$HERDR_ACTIVE_PANE_ID" "$text" 2>&1); then
+  message=$(jq -r '.error.message // empty' <<<"$error" 2>/dev/null || true)
+  printf '\e[2J\e[H\n   \e[31mnot sent\e[0m\n\n   %s\n' "${message:-$error}"
+  read -rsn1
+fi

@@ -16,6 +16,7 @@ alias vim='nvim'
 alias c='claude'
 alias ccc='claude --continue'
 alias cx='codex --yolo'
+alias h='herdr'
 
 # Git helpers (branch resolution, ported from oh-my-zsh)
 function __git_prompt_git() {

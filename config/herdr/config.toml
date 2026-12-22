@@ -1,0 +1,117 @@
+onboarding = false
+
+[theme]
+name = "vesper"
+
+[theme.custom]
+accent = "#fce566"
+panel_bg = "#191919"
+sidebar_bg = "#191919"
+active_row_bg = "#363537"
+selection_bg = "#525053"
+surface_dim = "#191919"
+surface0 = "#363537"
+surface1 = "#525053"
+overlay0 = "#69676c"
+overlay1 = "#8b888f"
+text = "#f7f1ff"
+subtext0 = "#bab6c0"
+mauve = "#948ae3"
+green = "#7bd88f"
+yellow = "#fce566"
+red = "#fc618d"
+blue = "#5ad4e6"
+teal = "#5ad4e6"
+peach = "#fd9353"
+
+[ui]
+accent = "#fce566"
+sidebar_width = 32
+sidebar_max_width = 40
+agent_panel_sort = "priority"
+status_indicators = "symbols"
+prompt_new_tab_name = false
+hide_tab_bar_when_single_tab = false
+window_title = "{workspace}"
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "datetime", format = "%a %H:%M" },
+]
+tab_bar_right_separator = "  "
+
+# Second line is the title Claude gives the task, so the sidebar says what each agent is doing.
+[ui.sidebar.agents]
+row_gap = 1
+rows = [
+  ["state_icon", { token = "workspace", bold = true }, { token = "state_text", dim = true, rules = [
+    { equals = "blocked", fg = "#fc618d", bold = true, dim = false },
+    { equals = "done", fg = "#7bd88f", bold = true, dim = false },
+    { equals = "working", fg = "#fce566", dim = false },
+  ] }],
+  [{ token = "terminal_title_stripped", fg = "#8b888f" }],
+]
+
+[ui.sidebar.spaces]
+rows = [
+  ["state_icon", { token = "workspace", bold = true }],
+  [{ token = "branch", fg = "#948ae3" }, "git_status"],
+]
+
+[ui.toast]
+delivery = "system"
+delay_seconds = 2
+
+[ui.sound]
+enabled = true
+
+# Same prefix and splits as tmux.conf. Avoid ctrl+alt chords, Rectangle owns those.
+[keys]
+prefix = "ctrl+a"
+split_vertical = ["prefix+|", "prefix+v"]
+split_horizontal = "prefix+minus"
+focus_pane_left = ["prefix+h", "prefix+left"]
+focus_pane_down = ["prefix+j", "prefix+down"]
+focus_pane_up = ["prefix+k", "prefix+up"]
+focus_pane_right = ["prefix+l", "prefix+right"]
+next_agent = "prefix+a"
+last_pane = "prefix+backtick"
+
+[[keys.command]]
+key = "prefix+f"
+type = "popup"
+command = "~/.config/herdr/bin/projects"
+description = "open a project"
+width = "70%"
+height = "70%"
+
+[[keys.command]]
+key = "prefix+i"
+type = "popup"
+command = "~/.config/herdr/bin/say"
+description = "send a quick prompt to this agent"
+width = 56
+height = 16
+
+[[keys.command]]
+key = "prefix+d"
+type = "popup"
+command = "~/.config/herdr/bin/changes"
+description = "see what changed"
+width = "90%"
+height = "90%"
+
+[[keys.command]]
+key = "prefix+u"
+type = "popup"
+command = "~/.config/herdr/bin/usage"
+description = "claude usage"
+width = "90%"
+height = "80%"
+
+[[keys.command]]
+key = "prefix+t"
+type = "popup"
+command = "exec \"${SHELL:-zsh}\" -l"
+description = "scratch terminal"
+width = "80%"
+height = "80%"

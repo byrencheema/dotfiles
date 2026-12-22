@@ -26,8 +26,8 @@ fi
 printf "\033[36m%s\033[0m" "$dir_name"
 
 if [ -n "$git_branch" ]; then
-  printf " \033[35mon\033[0m \033[33m%s\033[0m" "$git_branch"
+  printf " \033[90mon\033[0m \033[35m%s\033[0m" "$git_branch"
 fi
 
-printf " \033[90m|\033[0m \033[34m%s\033[0m" "$model"
+printf " \033[90m|\033[0m \033[90m%s\033[0m" "$model"
 printf " \033[90m|\033[0m \033[32m%dk/%dk\033[0m" "$((total_tokens / 1000))" "$((context_size / 1000))"

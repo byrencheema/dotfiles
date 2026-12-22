@@ -13,10 +13,11 @@
 | Part | What I use |
 |---|---|
 | **Terminal** | [Ghostty](https://ghostty.org) |
-| **Shell** | zsh, with autosuggestions, syntax highlighting and fzf |
+| **Shell** | zsh, with fuzzy tab completion, autosuggestions and syntax highlighting |
+| **Agent workspace** | [Herdr](https://herdr.dev) |
 | **Prompt** | [Powerlevel10k](https://github.com/romkatv/powerlevel10k) |
 | **Editor** | Neovim with [LazyVim](https://www.lazyvim.org) |
-| **Theme** | Monokai Pro |
+| **Theme** | Monokai Pro Spectrum |
 | **Font** | Google Sans Code, with JetBrains Mono Nerd Font for icons |
 | **AI agents** | Claude Code and Codex, sharing one set of rules |
 | **Windows** | Rectangle |
@@ -51,6 +52,7 @@ dotfiles
     ├── claude           agent rules, settings, statusline, unslop skill
     ├── corne            keymap backup
     ├── ghostty
+    ├── herdr            agent workspace, project picker, quick prompts
     ├── karabiner
     └── nvim
 ```
@@ -62,8 +64,11 @@ dotfiles
 | `c` | `claude --dangerously-skip-permissions` |
 | `ccc` | same, and continues the last session |
 | `cx` | `codex --yolo` |
+| `h` | `herdr` |
 | `vim` | `nvim` |
-| `l` `ll` `la` | `ls` variants |
+| `cd name` | jump to any folder you have been in, from anywhere |
+| `l` `ll` `la` | `ls` variants, with icons and git status |
+| `lt` | folder tree, two levels |
 | `..` `...` `....` | up one, two or three folders |
 | `mkcd` | make a folder and enter it |
 
@@ -115,6 +120,20 @@ dotfiles
 | `gstl` | `git stash list` |
 
 </details>
+
+### Herdr
+
+The prefix is `ctrl-a`, same as tmux.
+
+| Keys | Does |
+|---|---|
+| `cmd-p` or prefix `f` | open a project with Claude running, most recent first |
+| `cmd-i` or prefix `i` | send a saved prompt with one key, from [`prompts.tsv`](config/herdr/prompts.tsv) |
+| `cmd-u` or prefix `a` | next agent, the ones that need you first |
+| prefix `d` | see uncommitted changes |
+| prefix `u` | Claude usage for the last week |
+| prefix `t` | scratch terminal |
+| prefix `q` | leave, everything keeps running |
 
 **tmux:** the prefix is `ctrl-a`. Split with `|` and `-`, move between panes with `option` + arrows.
 

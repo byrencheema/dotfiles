@@ -1,0 +1,8 @@
+c	continue	continue
+p	commit and push	commit and push
+l	commit, no push	commit this, don't push
+s	status	quick status: what's done, what's left, and your eta?
+v	show me	show me a screenshot of it
+r	run it	run it and open it for me
+b	simpler	too much. make it simpler and shorter, plain language, no em dashes
+a	fan out	split this up across subagents and check their work before you report back
