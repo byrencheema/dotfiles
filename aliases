@@ -2,7 +2,6 @@
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
-alias .....='cd ../../../..'
 
 # ls
 alias ls='ls -G'
@@ -47,19 +46,6 @@ function git_main_branch() {
   return 1
 }
 
-function git_develop_branch() {
-  command git rev-parse --git-dir &>/dev/null || return
-  local branch
-  for branch in dev devel develop development; do
-    if command git show-ref -q --verify refs/heads/$branch; then
-      echo $branch
-      return 0
-    fi
-  done
-  echo develop
-  return 1
-}
-
 # Git status / add
 alias gst='git status'
 alias gss='git status --short'
@@ -76,7 +62,6 @@ alias gswm='git switch main'
 alias gco='git checkout'
 alias gcb='git checkout -b'
 alias gcm='git checkout $(git_main_branch)'
-alias gcd='git checkout $(git_develop_branch)'
 alias gb='git branch'
 alias gba='git branch --all'
 alias gbd='git branch --delete'
@@ -94,16 +79,11 @@ alias gfa='git fetch --all --prune'
 # Git diff / log
 alias gd='git diff'
 alias gds='git diff --staged'
-alias gdca='git diff --cached'
-alias gdw='git diff --word-diff'
 alias glog='git log --oneline --decorate --graph'
 alias glo='git log --oneline --decorate'
-alias glola='git log --graph --pretty="%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)<%an>%Creset" --all'
-alias gfg='git ls-files | grep'
 
 # Git merge / rebase / reset / restore
 alias gm='git merge'
-alias gmom='git merge origin/$(git_main_branch)'
 alias grb='git rebase'
 alias grbi='git rebase --interactive'
 alias grbc='git rebase --continue'
@@ -118,11 +98,6 @@ alias gsta='git stash'
 alias gstp='git stash pop'
 alias gstd='git stash drop'
 alias gstl='git stash list'
-alias gstc='git stash clear'
-
-# Git wip
-alias gwip='git add -A; git rm $(git ls-files --deleted) 2>/dev/null; git commit --no-verify --no-gpg-sign --message "--wip-- [skip ci]"'
-alias gunwip='git rev-list --max-count=1 --format="%s" HEAD | grep -q "\--wip--" && git reset HEAD~1'
 
 # Functions
 function mkcd() {

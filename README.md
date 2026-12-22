@@ -1,112 +1,141 @@
+<div align="center">
+
 # dotfiles
 
-my macos dev environment
+**my macOS dev environment**
 
-## what i use
+![macOS](https://img.shields.io/badge/macOS-2D2A2E?style=flat-square&logo=apple&logoColor=FCFCFA) ![Ghostty](https://img.shields.io/badge/Ghostty-2D2A2E?style=flat-square&logo=ghostty&logoColor=78DCE8) ![Zsh](https://img.shields.io/badge/Zsh-2D2A2E?style=flat-square&logo=zsh&logoColor=A9DC76) ![Neovim](https://img.shields.io/badge/Neovim-2D2A2E?style=flat-square&logo=neovim&logoColor=A9DC76) ![Claude](https://img.shields.io/badge/Claude_Code-2D2A2E?style=flat-square&logo=claude&logoColor=FC9867)
 
-terminal: ghostty
-theme: tokyo night
-shell: zsh
-prompt: powerlevel10k
-editor: neovim (lazyvim)
-package manager: homebrew
-key remapping: karabiner
+</div>
 
-## why these choices
+## Setup
 
-ghostty - fast gpu-accelerated terminal, native macos app, good performance
+| Part | What I use |
+|---|---|
+| **Terminal** | [Ghostty](https://ghostty.org) |
+| **Shell** | zsh, with autosuggestions, syntax highlighting and fzf |
+| **Prompt** | [Powerlevel10k](https://github.com/romkatv/powerlevel10k) |
+| **Editor** | Neovim with [LazyVim](https://www.lazyvim.org) |
+| **Theme** | Monokai Pro |
+| **Font** | Google Sans Code, with JetBrains Mono Nerd Font for icons |
+| **AI agents** | Claude Code and Codex, sharing one set of rules |
+| **Windows** | Rectangle |
+| **Keyboard** | Corne v4, with Karabiner |
 
-tokyo night - consistent color scheme across all tools, easy on the eyes
+## Install
 
-zsh - default macos shell, good plugin ecosystem
-
-powerlevel10k - fast prompt with instant prompt support, shows git status and language versions
-
-neovim + lazyvim - sane plugin defaults, built-in lsp, modal editing
-
-homebrew - standard macos package manager, everything i need is available
-
-karabiner - powerful keyboard customization, caps lock as escape/control saves finger travel
-
-## zsh plugins
-
-zsh-autosuggestions - suggests commands as you type based on history
-zsh-syntax-highlighting - highlights commands green/red for valid/invalid
-fzf - fuzzy finder for history search and file finding
-
-## key features
-
-caps lock tap for escape, hold for control
-powerlevel10k shows git branch, status, and language context
-tmux prefix remapped to ctrl-a, uses | and - for splits
-
-## install
-
-clone this repo:
-```
+```sh
 git clone https://github.com/byrencheema/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-```
-
-run install script:
-```
 ./install.sh
 ```
 
-restart terminal:
-```
-source ~/.zshrc
-```
+The script installs everything in the [Brewfile](Brewfile), Claude Code and Powerlevel10k, then links each config into place. Open a new terminal when it finishes.
 
-## secrets
+> [!IMPORTANT]
+> Change the name and email in `gitconfig` if you are not me. `config/claude/settings.json` holds my own Claude Code settings, so read it before you use it.
 
-api keys and anything machine-specific go in `~/.zshrc.local`, which is sourced at
-the end of `zshrc` and is never committed:
+## Layout
 
 ```
-export GEMINI_API_KEY="..."
-```
-
-## what gets installed
-
-the brewfile installs:
-- neovim, tmux, gh, htop
-- fzf, tree
-- uv (python package manager)
-- node, yarn, pnpm, bun
-- ffmpeg, postgresql 18
-- supabase, wrangler, stripe clis
-- codex (claude code is installed by install.sh)
-- session-manager-plugin
-- ghostty, rectangle
-- docker-desktop
-- karabiner-elements
-- google sans code (terminal font)
-- jetbrains mono nerd font (glyph icons only - google sans code has none)
-
-## repo structure
-
-```
-dotfiles/
-├── install.sh
-├── Brewfile
-├── zshrc
-├── aliases
+dotfiles
+├── install.sh           installs apps and links configs
+├── Brewfile             apps and command line tools
+├── zshrc                shell
+├── aliases              shortcuts
+├── p10k.zsh             prompt
 ├── gitconfig
 ├── gitignore_global
 ├── tmux.conf
-└── config/
-    ├── claude/ (instructions, settings, statusline, unslop skill)
-    ├── ghostty/config
-    ├── karabiner/karabiner.json
-    ├── corne/
-    └── nvim/
+└── config
+    ├── claude           agent rules, settings, statusline, unslop skill
+    ├── corne            keymap backup
+    ├── ghostty
+    ├── karabiner
+    └── nvim
 ```
 
-## corne v4 keyboard
+## Shortcuts
 
-split keyboard running vial firmware. the keymap lives on the board itself, so it works on any
-computer without vial installed. vial is only needed to edit it (or use vial.rocks in chrome).
+| Alias | Runs |
+|---|---|
+| `c` | `claude --dangerously-skip-permissions` |
+| `ccc` | same, and continues the last session |
+| `cx` | `codex --yolo` |
+| `vim` | `nvim` |
+| `l` `ll` `la` | `ls` variants |
+| `..` `...` `....` | up one, two or three folders |
+| `mkcd` | make a folder and enter it |
+
+<details>
+<summary><b>Git aliases</b></summary>
+
+<br>
+
+| Alias | Runs |
+|---|---|
+| `gst` | `git status` |
+| `gss` | `git status --short` |
+| `ga` | `git add` |
+| `gaa` | `git add --all` |
+| `gc` | `git commit --verbose` |
+| `gca` | `git commit --verbose --all` |
+| `gcam` | `git commit --all --message` |
+| `gswm` | `git switch main` |
+| `gco` | `git checkout` |
+| `gcb` | `git checkout -b` |
+| `gcm` | `git checkout $(git_main_branch)` |
+| `gb` | `git branch` |
+| `gba` | `git branch --all` |
+| `gbd` | `git branch --delete` |
+| `gbD` | `git branch --delete --force` |
+| `gp` | `git push` |
+| `gpf!` | `git push --force` |
+| `gpsup` | `git push --set-upstream origin $(git_current_branch)` |
+| `gl` | `git pull` |
+| `gpr` | `git pull --rebase` |
+| `gf` | `git fetch` |
+| `gfa` | `git fetch --all --prune` |
+| `gd` | `git diff` |
+| `gds` | `git diff --staged` |
+| `glog` | `git log --oneline --decorate --graph` |
+| `glo` | `git log --oneline --decorate` |
+| `gm` | `git merge` |
+| `grb` | `git rebase` |
+| `grbi` | `git rebase --interactive` |
+| `grbc` | `git rebase --continue` |
+| `grba` | `git rebase --abort` |
+| `grh` | `git reset` |
+| `grhh` | `git reset --hard` |
+| `grs` | `git restore` |
+| `gcp` | `git cherry-pick` |
+| `gsta` | `git stash` |
+| `gstp` | `git stash pop` |
+| `gstd` | `git stash drop` |
+| `gstl` | `git stash list` |
+
+</details>
+
+**tmux:** the prefix is `ctrl-a`. Split with `|` and `-`, move between panes with `option` + arrows.
+
+**Caps lock:** escape on tap, control on hold.
+
+## Secrets
+
+API keys and machine-specific settings go in `~/.zshrc.local`. `zshrc` loads it, and git never sees it.
+
+```sh
+export GEMINI_API_KEY=...
+```
+
+## Corne v4
+
+A split keyboard running Vial firmware. The keymap lives on the board, so it works on any computer. Vial is only needed to edit it.
+
+<details>
+<summary><b>Keymap, backup and restore</b></summary>
+
+<br>
 
 base layer:
 ```
@@ -133,32 +162,4 @@ uv run corne.py dump
 uv run corne.py restore
 ```
 
-## aliases
-
-navigation:
-- .. (cd ..)
-- ... (cd ../..)
-- mkcd (mkdir -p and cd into it)
-
-files:
-- l (ls -lah)
-- ll (ls -lh)
-- la (ls -lAh)
-
-editor:
-- vim (nvim)
-
-ai agents:
-- c (claude --dangerously-skip-permissions)
-- ccc (claude --dangerously-skip-permissions --continue)
-- cx (codex --yolo)
-
-git:
-- gst (git status)
-- gaa (git add --all)
-- gp (git push)
-- gl (git pull)
-- gb (git branch)
-- glog (git log --oneline --decorate --graph)
-- gsta (git stash)
-- gstp (git stash pop)
+</details>
