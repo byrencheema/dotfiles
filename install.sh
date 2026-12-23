@@ -71,10 +71,6 @@ if [ -f "$DOTFILES_DIR/gitconfig" ]; then
     ln -sf "$DOTFILES_DIR/gitconfig" ~/.gitconfig
 fi
 
-if [ -f "$DOTFILES_DIR/tmux.conf" ]; then
-    ln -sf "$DOTFILES_DIR/tmux.conf" ~/.tmux.conf
-fi
-
 link_path "$DOTFILES_DIR/gitignore_global" ~/.gitignore_global
 
 # claude code, with codex sharing the same instructions

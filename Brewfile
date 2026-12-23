@@ -14,7 +14,6 @@ brew "pnpm"
 brew "postgresql@18", link: true
 brew "stripe/stripe-cli/stripe"
 brew "supabase"
-brew "tmux"
 brew "uv"
 brew "wrangler"
 brew "zoxide"
