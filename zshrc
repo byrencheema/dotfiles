@@ -21,7 +21,7 @@ zstyle ":completion:*:approximate:*" max-errors 1 numeric
 zstyle ":completion:*" list-colors "di=34" "ln=36" "ex=32"
 zstyle ":completion:*:descriptions" format "[%d]"
 
-export FZF_DEFAULT_OPTS="--layout=reverse --info=hidden --no-separator --pointer='▌' --gutter=' ' --color=bg:-1,bg+:#363537,fg:#bab6c0,fg+:#f7f1ff,hl:#5ad4e6,hl+:#5ad4e6,prompt:#fce566,pointer:#fce566,header:#8b888f,border:#525053"
+export FZF_DEFAULT_OPTS="--layout=reverse --info=hidden --no-separator --pointer='▌' --gutter=' ' --color=bg:-1,bg+:#252530,fg:#aeaeb8,fg+:#cdcdcd,hl:#8ba9c1,hl+:#8ba9c1,prompt:#f3be7c,pointer:#f3be7c,header:#80809a,border:#454554"
 
 # Only for a person at a prompt. Claude and Codex load this file too and need plain cd, ls and tab.
 if [[ -o zle && -z $CLAUDECODE ]]; then

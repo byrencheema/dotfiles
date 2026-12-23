@@ -11,12 +11,12 @@
 [interactive]
 	diffFilter = delta --color-only
 [delta]
-	syntax-theme = Monokai Extended
-	minus-style = syntax "#4e2f37"
-	minus-emph-style = syntax "#7a3a4c"
-	plus-style = syntax "#344638"
-	plus-emph-style = syntax "#45694e"
+	syntax-theme = ansi
+	minus-style = syntax "#3a2329"
+	minus-emph-style = syntax "#633441"
+	plus-style = syntax "#263022"
+	plus-emph-style = syntax "#3c4f31"
 	file-style = yellow
 	hunk-header-style = syntax
-	hunk-header-decoration-style = "#525053" box
-	file-decoration-style = "#525053" ul
+	hunk-header-decoration-style = "#454554" box
+	file-decoration-style = "#454554" ul

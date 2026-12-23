@@ -1,8 +1,8 @@
 # Ghostty Terminal Configuration
 
 # Theme - matches nvim and herdr
-theme = Monokai Pro Spectrum
-palette = 8=#8b888f
+theme = Vague
+palette = 8=#80809a
 
 # Font - google sans code has no glyph icons, so fall back to a nerd font for them
 font-family = "Google Sans Code"

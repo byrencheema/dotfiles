@@ -4,28 +4,28 @@ onboarding = false
 name = "vesper"
 
 [theme.custom]
-accent = "#fce566"
-panel_bg = "#222222"
-sidebar_bg = "#222222"
-active_row_bg = "#363537"
-selection_bg = "#525053"
-surface_dim = "#191919"
-surface0 = "#363537"
-surface1 = "#525053"
-overlay0 = "#69676c"
-overlay1 = "#8b888f"
-text = "#f7f1ff"
-subtext0 = "#bab6c0"
-mauve = "#948ae3"
-green = "#7bd88f"
-yellow = "#fce566"
-red = "#fc618d"
-blue = "#5ad4e6"
-teal = "#5ad4e6"
-peach = "#fd9353"
+accent = "#f3be7c"
+panel_bg = "#141415"
+sidebar_bg = "#141415"
+active_row_bg = "#252530"
+selection_bg = "#454554"
+surface_dim = "#0d0d0e"
+surface0 = "#252530"
+surface1 = "#454554"
+overlay0 = "#606079"
+overlay1 = "#80809a"
+text = "#cdcdcd"
+subtext0 = "#aeaeb8"
+mauve = "#bb9dbd"
+green = "#7fa563"
+yellow = "#f3be7c"
+red = "#d8647e"
+blue = "#6e94b2"
+teal = "#aeaed1"
+peach = "#e08398"
 
 [ui]
-accent = "#fce566"
+accent = "#f3be7c"
 sidebar_width = 32
 sidebar_max_width = 40
 agent_panel_sort = "priority"
@@ -44,27 +44,30 @@ tab_bar_right_separator = "  "
 row_gap = 1
 rows = [
   ["state_icon", { token = "workspace", bold = true }, { token = "state_text", dim = true, rules = [
-    { equals = "blocked", fg = "#fc618d", bold = true, dim = false },
-    { equals = "done", fg = "#7bd88f", bold = true, dim = false },
-    { equals = "working", fg = "#fce566", dim = false },
+    { equals = "blocked", fg = "#d8647e", bold = true, dim = false },
+    { equals = "done", fg = "#7fa563", bold = true, dim = false },
+    { equals = "working", fg = "#f3be7c", dim = false },
   ] }],
-  [{ token = "terminal_title_stripped", fg = "#8b888f" }],
+  [{ token = "terminal_title_stripped", fg = "#80809a" }],
 ]
 
 [ui.sidebar.spaces]
 rows = [
   ["state_icon", { token = "workspace", bold = true }],
-  [{ token = "branch", fg = "#948ae3" }, "git_status"],
+  [{ token = "branch", fg = "#bb9dbd" }, "git_status"],
 ]
 
 [ui.toast]
-delivery = "system"
+delivery = "herdr"
 delay_seconds = 2
+
+[ui.toast.herdr]
+position = "top-right"
 
 [ui.sound]
 enabled = true
 
-# Same prefix and splits as tmux.conf. Avoid ctrl+alt chords, Rectangle owns those.
+# Avoid ctrl+alt chords, Rectangle owns those.
 [keys]
 prefix = "ctrl+a"
 split_vertical = ["prefix+|", "prefix+v"]

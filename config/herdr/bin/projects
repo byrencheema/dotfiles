@@ -33,7 +33,7 @@ choice=$(list | fzf --ansi --delimiter='\t' --with-nth=2 --layout=reverse --bord
   --prompt='  ' --pointer='▌' --info=hidden --expect=ctrl-x,ctrl-r \
   --header='↵ claude   ^r resume   ^x codex' --header-first --no-separator --gutter=' ' \
   --preview="$preview" --preview-window='right,58%,border-left' \
-  --color='bg:-1,bg+:#363537,fg:#bab6c0,fg+:#f7f1ff,hl:#5ad4e6,hl+:#5ad4e6,prompt:#fce566,pointer:#fce566,header:#8b888f,border:#363537') || exit 0
+  --color='bg:-1,bg+:#252530,fg:#aeaeb8,fg+:#cdcdcd,hl:#8ba9c1,hl+:#8ba9c1,prompt:#f3be7c,pointer:#f3be7c,header:#80809a,border:#252530') || exit 0
 
 key=$(sed -n 1p <<<"$choice")
 dir=$(sed -n 2p <<<"$choice" | cut -f1)

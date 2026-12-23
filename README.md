@@ -17,9 +17,9 @@ A fast, lightweight setup for agentic coding.
 | `h` | open Herdr |
 | `cmd-p` | open a project with Claude running |
 | `cmd-i` | send a saved prompt |
-| `cmd-u` | next agent, blocked first |
+| `cmd-u` | next agent |
 | `ctrl-a` `d` | uncommitted changes |
-| `ctrl-a` `u` | Claude usage, last 7 days |
+| `ctrl-a` `u` | agent usage, last 7 days |
 | `ctrl-a` `t` | scratch terminal |
 | `c` / `ccc` / `cx` | Claude / continue last session / Codex |
 
@@ -32,10 +32,9 @@ A fast, lightweight setup for agentic coding.
 | [Ghostty](config/ghostty/config) | terminal, `cmd` shortcuts for Herdr |
 | [zsh](zshrc) | Powerlevel10k, fzf-tab, zoxide, eza |
 | [Neovim](config/nvim) | LazyVim |
-| [tmux](tmux.conf) | same `ctrl-a` prefix |
 | [Karabiner](config/karabiner) | keyboard remaps |
 
-Theme: Monokai Pro Spectrum.
+Theme: Vague.
 
 ## Install
 
@@ -47,7 +46,7 @@ git clone https://github.com/byrencheema/dotfiles.git ~/dotfiles
 - macOS only
 - Set your name and email in [`gitconfig`](gitconfig)
 - API keys go in `~/.zshrc.local`
-- Agents skip permission prompts. Change this in [`aliases`](aliases) and [`projects`](config/herdr/bin/projects)
+- `cmd-p` and `cx` start agents with permission prompts off. Change this in [`projects`](config/herdr/bin/projects) and [`aliases`](aliases)
 
 <details>
 <summary><b>Corne v4 keymap</b></summary>
